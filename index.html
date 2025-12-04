@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blox3D - Impressions 3D sur mesure</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 1.5rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #667eea;
+    }
+
+    .hero {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+      text-align: center;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    }
+
+    .cta-button {
+      background: white;
+      color: #667eea;
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .products {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    .products h2 {
+      text-align: center;
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 250px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: white;
+    }
+
+    .product-info {
+      padding: 1.5rem;
+    }
+
+    .product-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+
+    .product-info p {
+      color: #666;
+      margin-bottom: 1rem;
+    }
+
+    .price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #667eea;
+      margin-bottom: 1rem;
+    }
+
+    .buy-button {
+      width: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: opacity 0.3s;
+    }
+
+    .buy-button:hover {
+      opacity: 0.9;
+    }
+
+    footer {
+      background: rgba(255, 255, 255, 0.95);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 4rem;
+    }
+
+    footer p {
+      color: #666;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Blox3D</div>
+      <ul class="nav-links">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#produits">Produits</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="accueil">
+    <h1>Impressions 3D sur mesure</h1>
+    <p>Transformez vos idées en réalité avec nos services d'impression 3D professionnels</p>
+    <button class="cta-button" onclick="document.getElementById('produits').scrollIntoView({behavior: 'smooth'})">
+      Découvrir nos produits
+    </button>
+  </section>
+
+  <section class="products" id="produits">
+    <h2>Nos Produits</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-image">📎</div>
+        <div class="product-info">
+          <h3>Clip de sac</h3>
+          <p>Clip pratique pour fermer vos sacs alimentaires. Solide et réutilisable.</p>
+          <div class="price">5,99 €</div>
+          <button class="buy-button" onclick="alert('Produit ajouté au panier !')">Ajouter au panier</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image">🎯</div>
+        <div class="product-info">
+          <h3>Support de téléphone</h3>
+          <p>Support ajustable pour votre smartphone, compatible tous modèles.</p>
+          <div class="price">12,99 €</div>
+          <button class="buy-button" onclick="alert('Produit ajouté au panier !')">Ajouter au panier</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image">🔧</div>
+        <div class="product-info">
+          <h3>Organisateur de câbles</h3>
+          <p>Gardez vos câbles organisés avec notre système modulaire intelligent.</p>
+          <div class="price">8,99 €</div>
+          <button class="buy-button" onclick="alert('Produit ajouté au panier !')">Ajouter au panier</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-image">🎨</div>
+        <div class="product-info">
+          <h3>Impression personnalisée</h3>
+          <p>Créez votre objet sur mesure selon vos spécifications exactes.</p>
+          <div class="price">Sur devis</div>
+          <button class="buy-button" onclick="alert('Contactez-nous pour un devis personnalisé')">Demander un devis</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p>&copy; 2024 Blox3D - Tous droits réservés</p>
+    <p>Contact : contact@blox3d.fr | Tél : 06 12 34 56 78</p>
+  </footer>
+</body>
+</html>
